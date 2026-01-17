@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <title>CréaSur-Mesure by Catarina – Academy</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <style>
+    body { font-family: 'Segoe UI', Arial, sans-serif; margin:0; background:#f1f5f9; color:#0f172a; }
+    header { background:#020617; color:white; padding:25px; display:flex; justify-content:space-between; align-items:center; }
+    header h1 { margin:0; font-size:22px; }
+    select { padding:6px; border-radius:6px; }
+    main { max-width:1200px; margin:auto; padding:25px; }
+    .progress-box { background:white; padding:20px; border-radius:12px; margin-bottom:30px; box-shadow:0 8px 20px rgba(0,0,0,.08); }
+    .progress-bar { height:16px; background:#e5e7eb; border-radius:8px; overflow:hidden; }
+    .progress { height:100%; width:0%; background:#2563eb; transition:0.4s; }
+    .module { background:white; border-radius:14px; margin-bottom:25px; box-shadow:0 10px 25px rgba(0,0,0,.08); }
+    .module h2 { margin:0; padding:18px; background:#1e293b; color:white; cursor:pointer; border-radius:14px 14px 0 0; }
+    .chapters { display:none; padding:20px; }
+    .chapter { margin-bottom:30px; }
+    video { width:100%; border-radius:12px; margin-top:10px; }
+    .download { margin-top:10px; display:inline-block; background:#2563eb; color:white; padding:8px 14px; border-radius:8px; text-decoration:none; }
+    footer { text-align:center; padding:30px; color:#475569; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>CréaSur-Mesure by Catarina – Academy</h1>
+  <select onchange="changeLang(this.value)">
+    <option value="fr">Français</option>
+    <option value="en">English</option>
+    <option value="es">Español</option>
+    <option value="de">Deutsch</option>
+    <option value="it">Italiano</option>
+    <option value="pt">Português</option>
+    <option value="nl">Nederlands</option>
+    <option value="ar">العربية</option>
+    <option value="zh">中文</option>
+    <option value="ja">日本語</option>
+    <option value="ko">한국어</option>
+    <option value="ru">Русский</option>
+    <option value="hi">हिंदी</option>
+    <option value="tr">Türkçe</option>
+  </select>
+</header>
+
+<main>
+
+  <div class="progress-box">
+    <h3 id="progressText">Progression globale</h3>
+    <div class="progress-bar"><div class="progress" id="progress"></div></div>
+    <p><span id="percent">0</span>% complété</p>
+  </div>
+
+  <!-- MODULES (80 modules détaillés) -->
+  <div class="module">
+    <h2 onclick="toggle(this)">Modules 1 à 80 – Parcours complet Marketing Digital</h2>
+    <div class="chapters">
+      <p>Chaque module contient plusieurs chapitres avec vidéos, cours, exercices pratiques, astuces, études de cas et ressources téléchargeables.</p>
+      <p>Quiz certifiants et notation automatique par module. Projet final obligatoire pour obtenir le certificat officiel.</p>
+    </div>
+  </div>
+
+  <!-- Certificat officiel -->
+  <div class="module">
+    <h2 onclick="toggle(this">🎓 Certificat officiel & examens certifiants</h2>
+    <div class="chapters">
+      <p>✔ Certificat nominatif PDF professionnel</p>
+      <p>✔ Numéro unique + signature CréaSur-Mesure by Catarina</p>
+      <p>✔ Validé après réussite de tous les modules et du projet final</p>
+      <p>✔ Quiz certifiants et notation automatique intégrés</p>
+      <p>✔ Utilisable sur CV, LinkedIn, site professionnel</p>
+    </div>
+  </div>
+
+  <!-- Tarifs et paiements -->
+  <div class="module">
+    <h2 onclick="toggle(this)">💳 Tarifs & paiements</h2>
+    <div class="chapters">
+      <p><strong>Formule Essentielle (mini-formation)</strong></p>
+      <ul>
+        <li>Accès modules 1 à 10</li>
+        <li>Prix mensuel : 24€ / mois</li>
+        <li>Paiement unique : 199€</li>
+        <li>Paiement 4 fois : 4 × 49€</li>
+      </ul>
+      <p><strong>Formule Avancée (formation complète)</strong></p>
+      <ul>
+        <li>Accès modules 1 à 80</li>
+        <li>Prix mensuel : 48€ / mois</li>
+        <li>Paiement unique : 888€</li>
+        <li>Paiement 4 fois : 4 × 222€</li>
+        <li>Paiement 8 fois : 8 × 111€</li>
+        <li>Paiement 12 fois : 12 × 74€</li>
+      </ul>
+      <p>Paiements sécurisés via Stripe – sans frais. Tarifs récurrents, pairs et adaptés à tous les niveaux.</p>
+    </div>
+  </div>
+
+  <p>Hébergement : plateforme gratuite possible via GitHub Pages ou Netlify pour la mise en ligne initiale, évolutive vers des services premium si nécessaire.</p>
+
+</main>
+
+<footer>
+  © 2026 CréaSur-Mesure by Catarina – Academy<br>
+  Plateforme de formation professionnelle certifiante<br>
+  Paiements en ligne flexibles et sécurisés<br>
+  Tous les droits réservés
+</footer>
+
+<script>
+  let completed = 0;
+  const total = 80;
+  function toggle(el){
+    const c = el.nextElementSibling;
+    c.style.display = c.style.display === 'block' ? 'none' : 'block';
+  }
+  function complete(){
+    completed++;
+    const percent = Math.min(100, Math.round((completed/total)*100));
+    document.getElementById('progress').style.width = percent + '%';
+    document.getElementById('percent').innerText = percent;
+  }
+  function changeLang(lang){
+    const text = lang==='en' ? 'Overall progress' : 'Progression globale';
+    document.getElementById('progressText').innerText = text;
+  }
+</script>
+
+</body>
+</html>
